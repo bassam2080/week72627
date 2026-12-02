@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phpapp
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: phpapp
+  template:
+    metadata:
+      labels:
+        app: phpapp
+    spec:
+      containers:
+        - name: myapp3
+          image: bassam2080/myapp3:4.1
+          ports:
+            - containerPort: 80
